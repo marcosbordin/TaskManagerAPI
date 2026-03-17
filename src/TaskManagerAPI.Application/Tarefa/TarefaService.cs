@@ -1,12 +1,11 @@
-using TaskManagerAPI.Application.DTOs;
-using TaskManagerAPI.Application.Interfaces;
+using TaskManagerAPI.Application.Common;
+using TaskManagerAPI.Application.Projeto;
 using TaskManagerAPI.Domain.Entities;
 
-namespace TaskManagerAPI.Application.Services;
+namespace TaskManagerAPI.Application.Tarefa;
 
 public class TarefaService : ITarefaService
 {
-    private const int DefaultPageSize = 10;
     private const int MaxPageSize = 100;
 
     private readonly ITarefaRepository _tarefaRepository;
@@ -51,7 +50,7 @@ public class TarefaService : ITarefaService
         if (projeto is null)
             throw new InvalidOperationException($"Projeto com Id {request.ProjetoId} não encontrado.");
 
-        var tarefa = new Tarefa
+        var tarefa = new Domain.Entities.Tarefa
         {
             Titulo = request.Titulo,
             Descricao = request.Descricao,
@@ -82,6 +81,6 @@ public class TarefaService : ITarefaService
         return true;
     }
 
-    private static TarefaResponse ToResponse(Tarefa tarefa) =>
+    private static TarefaResponse ToResponse(Domain.Entities.Tarefa tarefa) =>
         new(tarefa.Id, tarefa.Titulo, tarefa.Descricao, tarefa.Concluida, tarefa.DataCriacao, tarefa.ProjetoId);
 }

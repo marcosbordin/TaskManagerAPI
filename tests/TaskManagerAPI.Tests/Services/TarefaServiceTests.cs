@@ -1,11 +1,10 @@
 using Moq;
-using TaskManagerAPI.Application.DTOs;
-using TaskManagerAPI.Application.Interfaces;
-using TaskManagerAPI.Application.Services;
+using TaskManagerAPI.Application.Projeto;
+using TaskManagerAPI.Application.Tarefa;
 using TaskManagerAPI.Domain.Entities;
 using Xunit;
 
-namespace TaskManagerAPI.Tests;
+namespace TaskManagerAPI.Tests.Services;
 
 public class TarefaServiceTests
 {

@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using TaskManagerAPI.Application.Interfaces;
+using TaskManagerAPI.Application.Projeto;
+using TaskManagerAPI.Application.Tarefa;
 using TaskManagerAPI.Infrastructure.Data;
 using TaskManagerAPI.Infrastructure.Repositories;
 

@@ -1,8 +1,6 @@
-using TaskManagerAPI.Application.DTOs;
-using TaskManagerAPI.Application.Interfaces;
 using TaskManagerAPI.Domain.Entities;
 
-namespace TaskManagerAPI.Application.Services;
+namespace TaskManagerAPI.Application.Projeto;
 
 public class ProjetoService : IProjetoService
 {
@@ -27,7 +25,7 @@ public class ProjetoService : IProjetoService
 
     public async Task<ProjetoResponse> CreateAsync(ProjetoCreateRequest request, CancellationToken cancellationToken = default)
     {
-        var projeto = new Projeto
+        var projeto = new Domain.Entities.Projeto
         {
             Nome = request.Nome,
             Descricao = request.Descricao,
@@ -56,6 +54,6 @@ public class ProjetoService : IProjetoService
         return true;
     }
 
-    private static ProjetoResponse ToResponse(Projeto projeto) =>
+    private static ProjetoResponse ToResponse(Domain.Entities.Projeto projeto) =>
         new(projeto.Id, projeto.Nome, projeto.Descricao, projeto.DataCriacao);
 }

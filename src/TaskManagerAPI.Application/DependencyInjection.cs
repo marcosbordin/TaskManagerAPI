@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
-using TaskManagerAPI.Application.Services;
+using TaskManagerAPI.Application.Projeto;
+using TaskManagerAPI.Application.Tarefa;
 
 namespace TaskManagerAPI.Application;
 

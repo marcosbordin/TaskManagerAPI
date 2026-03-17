@@ -1,4 +1,4 @@
-namespace TaskManagerAPI.Application.DTOs;
+namespace TaskManagerAPI.Application.Common;
 
 public record PagedResult<T>(IReadOnlyList<T> Items, int TotalCount, int Page, int PageSize)
 {

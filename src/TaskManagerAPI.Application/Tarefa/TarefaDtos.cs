@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace TaskManagerAPI.Application.DTOs;
+namespace TaskManagerAPI.Application.Tarefa;
 
 public record TarefaCreateRequest(
     [Required][MinLength(1)][MaxLength(200)] string Titulo,

@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace TaskManagerAPI.Application.DTOs;
+namespace TaskManagerAPI.Application.Projeto;
 
 public record ProjetoCreateRequest(
     [Required][MinLength(1)][MaxLength(200)] string Nome,

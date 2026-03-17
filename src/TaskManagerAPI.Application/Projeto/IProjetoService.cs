@@ -1,6 +1,4 @@
-using TaskManagerAPI.Application.DTOs;
-
-namespace TaskManagerAPI.Application.Services;
+namespace TaskManagerAPI.Application.Projeto;
 
 public interface IProjetoService
 {

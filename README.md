@@ -97,7 +97,7 @@ O projeto está organizado em camadas com dependências apontando para o núcleo
 ```
 
 - **Domain:** entidades puras (`Projeto`, `Tarefa`) sem dependências externas.
-- **Application:** interfaces de repositório (`IProjetoRepository`, `ITarefaRepository`), DTOs, serviços de aplicação que orquestram os repositórios.
+- **Application:** organizado por funcionalidade: `Projeto/` e `Tarefa/` (DTOs, interfaces, serviços) e `Common/` (ex.: PagedResult).
 - **Infrastructure:** implementação dos repositórios, `AppDbContext`, EF Core e migrations.
 - **WebApi:** controllers que chamam os serviços da Application; configuração de JWT e Swagger.
 
@@ -110,12 +110,16 @@ As dependências seguem a regra: camadas externas dependem das internas; o Domai
 ```
 TaskManagerAPI/
 ├── src/
-│   ├── TaskManagerAPI.Domain/        # Entidades (Projeto, Tarefa)
-│   ├── TaskManagerAPI.Application/   # Interfaces, DTOs, Services
-│   ├── TaskManagerAPI.Infrastructure/# DbContext, Repositories, Migrations
-│   └── TaskManagerAPI.WebApi/        # Controllers, Program.cs, JWT, Swagger
+│   ├── TaskManagerAPI.Domain/           # Entidades (Projeto, Tarefa, Admin)
+│   ├── TaskManagerAPI.Application/     # Por funcionalidade:
+│   │   ├── Common/                      # PagedResult, etc.
+│   │   ├── Projeto/                     # DTOs, IProjetoRepository, IProjetoService, ProjetoService
+│   │   └── Tarefa/                      # DTOs, ITarefaRepository, ITarefaService, TarefaService
+│   ├── TaskManagerAPI.Infrastructure/   # Data, Repositories, Migrations
+│   └── TaskManagerAPI.WebApi/           # Controllers, Configuration, Middleware
 ├── tests/
-│   └── TaskManagerAPI.Tests/         # Testes unitários (xUnit, Moq)
+│   └── TaskManagerAPI.Tests/
+│       └── Services/                    # ProjetoServiceTests, TarefaServiceTests
 ├── TaskManagerAPI.sln
 ├── README.md
 └── .gitignore

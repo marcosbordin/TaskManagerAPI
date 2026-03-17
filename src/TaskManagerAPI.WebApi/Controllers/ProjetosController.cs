@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using TaskManagerAPI.Application.DTOs;
-using TaskManagerAPI.Application.Services;
+using TaskManagerAPI.Application.Projeto;
 
 namespace TaskManagerAPI.WebApi.Controllers;
 

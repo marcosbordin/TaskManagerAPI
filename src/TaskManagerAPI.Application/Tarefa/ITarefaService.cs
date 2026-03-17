@@ -1,6 +1,6 @@
-using TaskManagerAPI.Application.DTOs;
+using TaskManagerAPI.Application.Common;
 
-namespace TaskManagerAPI.Application.Services;
+namespace TaskManagerAPI.Application.Tarefa;
 
 public interface ITarefaService
 {
